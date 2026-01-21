@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_mail_message_audit_list" model="ir.ui.view">
+    <field name="name">mail.message.audit.list</field>
+    <field name="model">mail.message.audit</field>
+    <field name="arch" type="xml">
+        <list string="Deletion Logs" create="false" edit="false" decoration-danger="1">            
+            <field name="user_id" widget="many2one_avatar_user"/>
+            <field name="delete_date" string="Delete Date"/>
+            <field name="res_model" string="Source Model"/>
+            <field name="res_id" string="Record ID"/>
+            <field name="reason"/>
+            <field name="message_body" widget="html" string="Deleted Content"/>
+        </list>
+    </field>
+</record>
+
+<record id="view_mail_message_audit_form" model="ir.ui.view">
+    <field name="name">mail.message.audit.form</field>
+    <field name="model">mail.message.audit</field>
+    <field name="arch" type="xml">
+        <form string="Deletion Log Detail" create="false" edit="false">
+            <sheet>
+                <group>
+                    <group>
+                        <field name="user_id"/>                        
+                        <field name="delete_date"/>
+                    </group>
+                    <group>
+                        <field name="res_model"/>
+                        <field name="res_id"/>
+                    </group>
+                </group>
+                <separator string="Reason for Deletion"/>
+                <field name="reason" readonly="1"/>
+                <separator string="Original Message Body"/>
+                <field name="message_body" widget="html" readonly="1"/>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+<record id="action_mail_message_audit" model="ir.actions.act_window">
+    <field name="name">Message Deletion Logs</field>
+    <field name="res_model">mail.message.audit</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            No deletion logs found.
+        </p>
+        <p>
+            When an administrator deletes a log note, the audit trail will appear here.
+        </p>
+    </field>
+</record>
+
+<menuitem id="menu_mail_message_audit" name="Message Deletion Logs" action="action_mail_message_audit" parent="base.menu_email" sequence="100" />
+
+</odoo>

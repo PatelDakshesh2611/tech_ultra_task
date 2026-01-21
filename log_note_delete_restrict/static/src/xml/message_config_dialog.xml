@@ -1,0 +1,16 @@
+<t t-inherit="mail.MessageConfirmDialog" t-inherit-mode="extension">    
+    <xpath expr="//blockquote" position="after">            
+        <div t-if="state.isAdmin" class="mx-3 mb-3 border-top pt-3">
+            <label class="fw-bold text-primary mb-2">
+                Administrator Authorization Required
+            </label>
+            <textarea 
+                t-model="state.reason" 
+                class="form-control" 
+                placeholder="Explain why this log note must be deleted..."/>
+            <small class="text-muted mt-2 d-block">
+                This action will be logged in the system audit trail.
+            </small>
+        </div>       
+    </xpath>
+</t>
